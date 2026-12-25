@@ -1,0 +1,10 @@
+{
+  "key.chunkkeeper.open_map": "Open ChunkKeeper map",
+  "key.category.chunkkeeper": "ChunkKeeper",
+  "key.categories.chunkkeeper.controls": "ChunkKeeper",
+  "screen.chunkkeeper.title": "ChunkKeeper",
+  "screen.chunkkeeper.force": "Force Load Selected",
+  "screen.chunkkeeper.unforce": "Unforce Selected",
+  "screen.chunkkeeper.clear": "Clear Selection",
+  "screen.chunkkeeper.center": "Center on Player"
+}

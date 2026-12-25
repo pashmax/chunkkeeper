@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "chunkkeeper",
+  "version": "0.1.3+26.4",
+  "name": "ChunkKeeper",
+  "description": "Visual chunk map for selecting and keeping chunks loaded.",
+  "authors": [
+    "ArthurOrsi"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.chunkkeeper.ChunkKeeper"
+    ],
+    "client": [
+      "dev.chunkkeeper.client.ChunkKeeperClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

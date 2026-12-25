@@ -1,0 +1,10 @@
+{
+  "key.chunkkeeper.open_map": "Abrir mapa do ChunkKeeper",
+  "key.category.chunkkeeper": "ChunkKeeper",
+  "key.categories.chunkkeeper.controls": "ChunkKeeper",
+  "screen.chunkkeeper.title": "ChunkKeeper",
+  "screen.chunkkeeper.force": "Manter selecionadas carregadas",
+  "screen.chunkkeeper.unforce": "Descarregar selecionadas",
+  "screen.chunkkeeper.clear": "Limpar seleção",
+  "screen.chunkkeeper.center": "Centralizar no jogador"
+}
