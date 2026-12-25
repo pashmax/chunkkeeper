@@ -139,12 +139,8 @@ public final class ChunkMapScreen extends Screen {
             int x2 = x1 + this.cellSize - 1;
             int y2 = y1 + this.cellSize - 1;
             this.drawWorldChunk(graphics, chunkX, chunkZ, x1, y1, x2, y2);
-            graphics.fill(x1, y1, x2, y1 + 1, 855638016);
-            graphics.fill(x1, y1, x1 + 1, y2, 855638016);
-            graphics.fill(x2, y1, x2 + 1, y2 + 1, 1999847765);
-            graphics.fill(x1, y2, x2 + 1, y2 + 1, 1999847765);
             if (isForced) {
-               this.drawInset(graphics, x1, y1, x2, y2, -869964821, 2);
+               this.drawInset(graphics, x1, y1, x2, y2, -855703297, 2);
             }
 
             if (isSelected) {
@@ -155,7 +151,7 @@ public final class ChunkMapScreen extends Screen {
                this.drawPlayerMarker(graphics, x1, y1, x2, y2);
             }
 
-            if (this.cellSize >= 24) {
+            if (this.cellSize >= 36) {
                String label = chunkX + "," + chunkZ;
                int textWidth = this.font.width(label);
                if (textWidth < this.cellSize - 3) {
@@ -163,6 +159,14 @@ public final class ChunkMapScreen extends Screen {
                }
             }
          }
+      }
+
+      for (int i = 1; i <= columns; i++) {
+         graphics.fill(originX + i * this.cellSize - 1, originY, originX + i * this.cellSize, originY + drawH, 1999847765);
+      }
+
+      for (int i = 1; i <= rows; i++) {
+         graphics.fill(originX, originY + i * this.cellSize - 1, originX + drawW, originY + i * this.cellSize, 1999847765);
       }
 
       int hoverChunkX = startX + (mouseX - originX) / this.cellSize;
@@ -303,7 +307,7 @@ public final class ChunkMapScreen extends Screen {
       graphics.fill(left, top, left + 1, bottom, -13418155);
       graphics.text(this.font, "Status", left + 10, top + 10, -1710101, false);
       this.legend(graphics, left + 10, top + 28, -299711138, "Player");
-      this.legend(graphics, left + 10, top + 43, -869964821, "Loaded");
+      this.legend(graphics, left + 10, top + 43, -855703297, "Loaded");
       this.legend(graphics, left + 10, top + 58, -571105781, "Selected");
       this.legend(graphics, left + 10, top + 73, -868719039, "Terrain");
       int y = top + 98;
@@ -348,18 +352,31 @@ public final class ChunkMapScreen extends Screen {
 
    private void drawWorldChunk(GuiGraphicsExtractor graphics, int chunkX, int chunkZ, int x1, int y1, int x2, int y2) {
       int[] colors = this.terrainTile(chunkX, chunkZ);
-      int w = Math.max(1, x2 - x1 + 1);
-      int h = Math.max(1, y2 - y1 + 1);
-      int stepX = Math.max(1, w / 8);
-      int stepY = Math.max(1, h / 8);
+      int w = x2 - x1 + 1;
+      int h = y2 - y1 + 1;
+      boolean uniform = true;
 
-      for (int sz = 0; sz < 8; sz++) {
-         for (int sx = 0; sx < 8; sx++) {
-            int px1 = x1 + sx * w / 8;
-            int py1 = y1 + sz * h / 8;
-            int px2 = sx == 7 ? x2 : Math.min(x2, px1 + stepX);
-            int py2 = sz == 7 ? y2 : Math.min(y2, py1 + stepY);
-            graphics.fill(px1, py1, px2 + 1, py2 + 1, colors[sz * 8 + sx]);
+      for (int color : colors) {
+         if (color != colors[0]) {
+            uniform = false;
+            break;
+         }
+      }
+
+      if (uniform) {
+         graphics.fill(x1, y1, x2 + 1, y2 + 1, colors[0]);
+         return;
+      }
+
+      // 4x4 preview taken from the 8x8 tile, merging equal neighbours into one fill
+      for (int row = 0; row < 4; row++) {
+         int start = 0;
+
+         for (int col = 1; col <= 4; col++) {
+            if (col == 4 || colors[row * 16 + col * 2] != colors[row * 16 + start * 2]) {
+               graphics.fill(x1 + start * w / 4, y1 + row * h / 4, x1 + col * w / 4, y1 + (row + 1) * h / 4, colors[row * 16 + start * 2]);
+               start = col;
+            }
          }
       }
    }
